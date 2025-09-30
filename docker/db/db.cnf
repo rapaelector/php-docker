@@ -1,0 +1,12 @@
+[mysqld]
+general_log = 1
+general_log_file = /var/lib/mysql/general.log  # Path to log file inside the container
+
+# Log incoming connections (by logging queries)
+log_output = FILE
+# InnoDB Buffer Pool Size (adjust this based on your machine's available memory)
+innodb_buffer_pool_size = 2G  # Adjust this value (e.g., 2GB or 4GB)
+
+# InnoDB Log Buffer Size
+innodb_log_buffer_size = 256M
+max_allowed_packet = 256M

@@ -1,0 +1,31 @@
+version: '3.8'
+
+x-php: &php
+  env_file:
+    - .env
+  extra_hosts:
+    - host.docker.internal:host-gateway
+  tty: true
+  volumes:
+    - ./app:/var/www/html
+    - ./trace:/var/www/trace
+
+services:
+  sps:
+    <<: *php
+    build:
+      context: ./
+      dockerfile: docker/php-fpm/DockerfileDev
+      target: php-fpm_app
+    environment:
+      APP_ENV: "dev"
+      PHP_IDE_CONFIG: "serverName=sps"
+      XDEBUG_MODE: debug
+      XDEBUG_CONFIG: "client_host=host.docker.internal"
+      SERVER_NAME: :80
+    ports:
+      - '8085:80'
+
+volumes:
+  caddy_data:
+  caddy_config:
